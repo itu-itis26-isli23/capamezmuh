@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # haberler.md isteğini dinamik PHP'ye yönlendir
+  RewriteRule ^haberler\.md$ /api/haberler_md.php [L]
+
+  # /api ve /uploads isteklerini doğrudan işle
+  RewriteRule ^api/ - [L]
+  RewriteRule ^uploads/ - [L]
+
+  # Var olan dosya veya dizinleri doğrudan sun
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Diğer tüm sayfaları index.html'e yönlendir (SPA Router)
+  RewriteRule ^ index.html [L]
+</IfModule>
